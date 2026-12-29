@@ -43,51 +43,16 @@
     ]
   }
   </script>
-  <script>
-    (function () {
-      var GTM_ID = "GTM-KL7S6F4C";
-      var STORAGE_KEY = "ppc-cookie-consent";
-      var loaded = false;
-      function hasConsent() {
-        try {
-          var stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
-          return !!(stored && (stored.analytics || stored.marketing));
-        } catch (e) { return false; }
-      }
-      function loadGtm() {
-        if (loaded || !hasConsent()) return;
-        loaded = true;
-        window.dataLayer = window.dataLayer || [];
-        window.dataLayer.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
-        var f = document.getElementsByTagName("script")[0];
-        var j = document.createElement("script");
-        j.async = true;
-        j.src = "https://www.googletagmanager.com/gtm.js?id=" + GTM_ID;
-        f.parentNode.insertBefore(j, f);
-        var iframe = document.createElement("iframe");
-        iframe.src = "https://www.googletagmanager.com/ns.html?id=" + GTM_ID;
-        iframe.height = 0; iframe.width = 0;
-        iframe.style.display = "none"; iframe.style.visibility = "hidden";
-        var noscript = document.createElement("noscript");
-        noscript.appendChild(iframe);
-        document.body.insertBefore(noscript, document.body.firstChild);
-      }
-      window.ppLoadGtmIfConsented = loadGtm;
-      document.addEventListener("pp-consent-update", loadGtm);
-      if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", loadGtm);
-      } else { loadGtm(); }
-    })();
-  </script>
+
+<link rel="stylesheet" href="/site.css"><link rel="icon" type="image/png" href="/assets/powertech-logo.png"><script src="/site.js" defer></script>
 </head>
 <body>
-  <header class="legal-header">
-    <a class="brand" href="/#top">
-      <img src="../assets/powertech-logo.png" alt="Powertech Performance Logo">
-      <span>Powertech<br>Performance</span>
-    </a>
-    <a class="back-link" href="/blog">&larr; Zurück zum Blog</a>
-  </header>
+  <header class="site-header"><div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="Powertech Performance – Startseite"><img src="/assets/powertech-logo.png" alt="" width="58" height="58"><span><strong>Powertech Performance</strong><small>Trockeneisreinigung · Erfurt</small></span></a>
+    <button class="menu-toggle" type="button" aria-controls="main-nav" aria-expanded="false">Menü</button>
+    <nav class="nav" id="main-nav" aria-label="Hauptnavigation"><a href="/graffiti-entfernung">Graffiti</a><a href="/motorwaesche">Motorwäsche</a><a href="/motorteile-reinigung">Motorteile</a><a href="/industriereinigung">Industrie</a><a href="/blog" aria-current="page">Blog</a><a href="/kontakt">Kontakt</a></nav>
+    <a class="button header-contact" href="/kontakt">Anfrage senden</a>
+    </div></header>
 
   <main class="legal post">
     <article>
@@ -200,13 +165,23 @@
     </section>
   </main>
 
-  <footer class="legal-footer">
-    <a href="/#top">Startseite</a> &middot;
-    <a href="/kontakt">Kontakt</a> &middot;
-    <a href="/blog">Blog</a> &middot;
-    <a href="/impressum">Impressum</a> &middot;
-    <a href="/datenschutz">Datenschutz</a> &middot;
-    <a href="/sitemap">Seitenübersicht</a>
-  </footer>
+  <footer class="site-footer"><div class="wrap"><div class="footer-grid">
+    <div><strong>Powertech Performance</strong><address>Benjamin Lemmer<br>An der Klinge 10<br>99095 Erfurt</address></div>
+    <div><strong>Leistungen</strong><a href="/graffiti-entfernung">Graffiti-Entfernung</a><a href="/motorwaesche">Motorwäsche &amp; Motorraumreinigung</a><a href="/motorteile-reinigung">Motorteile-Reinigung</a><a href="/industriereinigung">Industrie- &amp; Maschinenreinigung</a></div>
+    <div><strong>Kontakt</strong><a href="tel:+491737373574">0173 7373574</a><a href="mailto:info@powertech-performance.de">info@powertech-performance.de</a><a href="https://wa.me/491737373574" rel="noopener" target="_blank">WhatsApp</a></div>
+    </div><div class="footer-bottom"><span class="copyright">© Powertech Performance 2026</span><a href="/blog">Blog</a><a href="/kontakt">Kontakt</a><a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a><a href="/sitemap">Seitenübersicht</a><button type="button" class="footer-link-btn cookie-settings-link">Cookie-Einstellungen</button></div>
+    <p class="footer-note">Die gezeigten Leistungsbilder sind KI-generierte Illustrationen, keine dokumentierten Kundenaufträge.</p>
+    </div></footer><div class="cookie-overlay" id="cookie-overlay" hidden></div>
+    <section class="cookie-banner" id="cookie-banner" role="dialog" aria-modal="true" aria-labelledby="cookie-title" hidden>
+      <h2 id="cookie-title">Datenschutzeinstellungen</h2><p>Wir verwenden notwendige Funktionen sowie mit deiner Einwilligung Analyse- und Marketing-Technologien. Du kannst deine Auswahl jederzeit ändern. Weitere Informationen in unserer <a href="/datenschutz">Datenschutzerklärung</a>.</p>
+      <button id="cookie-settings" class="cookie-settings" type="button" aria-controls="cookie-categories" aria-expanded="false">Einstellungen anpassen</button>
+      <div id="cookie-categories" class="cookie-categories" hidden>
+        <label><input type="checkbox" checked disabled><span><strong>Notwendig</strong> – Grundfunktionen der Website</span></label>
+        <label><input type="checkbox" id="cat-analytics"><span><strong>Statistik</strong> – Reichweitenmessung mit Google Analytics</span></label>
+        <label><input type="checkbox" id="cat-marketing"><span><strong>Marketing</strong> – Anzeigenmessung und Meta-/Facebook-Pixel</span></label>
+        <button class="cookie-btn secondary" id="cookie-save" type="button">Auswahl speichern</button>
+      </div>
+      <div class="cookie-actions"><button class="cookie-btn secondary" id="cookie-reject" type="button">Nur notwendige</button><button class="cookie-btn" id="cookie-accept" type="button">Alle akzeptieren</button></div>
+    </section>
 </body>
 </html>
